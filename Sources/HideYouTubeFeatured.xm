@@ -4,7 +4,7 @@
 // ad-block filters in AdBlocking.xm look for, so those leave it in place. It gets its own switch (kHideYouTubeFeatured, on
 // by default, see uYouPlusForkDefaults.xm).
 //
-// How it works: like the "Hide Shorts cells" filter in uYouPlus.xm and the ad-block filters, it looks at the text inside the
+// How it works: like the Shorts filter (HideShortsCells.xm) and the ad-block filters, it looks at the text inside the
 // feed's section renderers and drops the ones that match, while the sections are being added to the feed. The shelf is gone
 // before anything is drawn, so no gap is left. Two places are covered, the arrays of sections that the feed controller receives
 // (first load, continuation, refresh) and the entries of an array section. The switch is read each time, so it takes effect on

@@ -333,6 +333,8 @@
 "HIDE_COMMUNITY_POSTS_DESC" = "隐藏Community Posts. 更改后需要重启应用。";
 "HIDE_YOUTUBE_FEATURED" = "Hide YouTube Featured Shelf";
 "HIDE_YOUTUBE_FEATURED_DESC" = "Hides YouTube's own \"YouTube featured\" promo shelf (for example \"Your home for ...\") on the Home feed. Applies the next time the feed loads.";
+"MINIPLAYER_EXPAND_ASSIST" = "Miniplayer Tap-to-Expand Assist";
+"MINIPLAYER_EXPAND_ASSIST_DESC" = "Helps bring the shrunken miniplayer back to full size when tapping it does nothing. Turn this off if the miniplayer misbehaves.";
 "HIDE_HEADER_LINKS_UNDER_PROFILE" = "隐藏 Header Links under channel profile";
 "HIDE_HEADER_LINKS_UNDER_PROFILE_DESC" = "隐藏sthe Header Links under any channel profile.";
 "AUTO_HIDE_HOME_INDICATOR" = "自动隐藏主页面小白条";

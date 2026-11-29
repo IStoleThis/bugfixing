@@ -24,6 +24,12 @@ NSString *UYTDebugFullReport(void);
 // Defined in uYouPlusCastingDiagnostics.xm: the cast timeline and the tail of the Cast SDK log, for the report ("" when off).
 NSString *UYTCastReportSection(void);
 
+// Defined in HideShortsCells.xm: the Shorts filter's switches and counters, for the report.
+NSString *UYTShortsReportSection(void);
+
+// Defined in MiniplayerAssist.xm: what the miniplayer's expand chain did when it was tapped, for the report.
+NSString *UYTMiniplayerReportSection(void);
+
 #ifdef __cplusplus
 }
 #endif

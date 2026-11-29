@@ -346,6 +346,8 @@ https://github.com/PoomSmart/Return-YouTube-Dislikes/tree/main/layout/Library/Ap
 "HIDE_COMMUNITY_POSTS_DESC" = "Hides the Community Posts. App restart is required.";
 "HIDE_YOUTUBE_FEATURED" = "Hide YouTube Featured Shelf";
 "HIDE_YOUTUBE_FEATURED_DESC" = "Hides YouTube's own \"YouTube featured\" promo shelf (for example \"Your home for ...\") on the Home feed. Applies the next time the feed loads.";
+"MINIPLAYER_EXPAND_ASSIST" = "Miniplayer Tap-to-Expand Assist";
+"MINIPLAYER_EXPAND_ASSIST_DESC" = "Helps bring the shrunken miniplayer back to full size when tapping it does nothing. Turn this off if the miniplayer misbehaves.";
 "HIDE_HEADER_LINKS_UNDER_PROFILE" = "Hide Header Links under channel profile";
 "HIDE_HEADER_LINKS_UNDER_PROFILE_DESC" = "Hides the Header Links under any channel profile.";
 "AUTO_HIDE_HOME_INDICATOR" = "Auto-Hide Home Indicator";

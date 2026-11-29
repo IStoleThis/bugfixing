@@ -183,6 +183,7 @@ static NSString *const kNewSettingsUI = @"newSettingsUI_enabled";
 static NSString *const kFlex = @"flex_enabled";
 static NSString *const kGoogleSigninFix = @"googleSigninFix_enabled";
 static NSString *const kHideYouTubeFeatured = @"hideYouTubeFeatured_enabled";
+static NSString *const kMiniplayerExpandAssist = @"miniplayerExpandAssist_enabled";
 static NSString *const kCastingStayOnCast = @"castingStayOnCast_enabled";
 static NSString *const kCastingDiagnostics = @"castingDiagnostics_enabled";
 

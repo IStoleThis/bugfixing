@@ -1,5 +1,5 @@
-// Cheap checks on the text inside feed renderers. Shared by the feed filters (AdBlocking.xm, HideYouTubeFeatured.xm, and the
-// "Hide Shorts cells" filter in uYouPlus.xm).
+// Cheap checks on the text inside feed renderers. Shared by the feed filters (AdBlocking.xm, HideYouTubeFeatured.xm and
+// HideShortsCells.xm).
 //
 // Why this exists: the filters used to call -description on every renderer and look for layout names in the text. -description
 // of a protobuf message is very slow, because the library formats every byte of every binary field on its own

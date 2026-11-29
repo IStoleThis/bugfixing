@@ -333,6 +333,8 @@
 "HIDE_COMMUNITY_POSTS_DESC" = "Wymagany restart aplikacji.";
 "HIDE_YOUTUBE_FEATURED" = "Hide YouTube Featured Shelf";
 "HIDE_YOUTUBE_FEATURED_DESC" = "Hides YouTube's own \"YouTube featured\" promo shelf (for example \"Your home for ...\") on the Home feed. Applies the next time the feed loads.";
+"MINIPLAYER_EXPAND_ASSIST" = "Miniplayer Tap-to-Expand Assist";
+"MINIPLAYER_EXPAND_ASSIST_DESC" = "Helps bring the shrunken miniplayer back to full size when tapping it does nothing. Turn this off if the miniplayer misbehaves.";
 "HIDE_HEADER_LINKS_UNDER_PROFILE" = "Ukryj linki w profilach użytkowników";
 "HIDE_HEADER_LINKS_UNDER_PROFILE_DESC" = "";
 "AUTO_HIDE_HOME_INDICATOR" = "Automatyczne ukrywanie przycisku strony głównej";

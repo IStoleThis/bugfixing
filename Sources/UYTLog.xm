@@ -742,6 +742,20 @@ NSString *UYTDebugFullReport(void) {
             if (![castSection hasSuffix:@"\n"]) [s appendString:@"\n"];
         }
 
+        NSString *shortsSection = UYTShortsReportSection();
+        if (shortsSection.length) {
+            [s appendString:@"\n"];
+            [s appendString:shortsSection];
+            if (![shortsSection hasSuffix:@"\n"]) [s appendString:@"\n"];
+        }
+
+        NSString *miniplayerSection = UYTMiniplayerReportSection();
+        if (miniplayerSection.length) {
+            [s appendString:@"\n"];
+            [s appendString:miniplayerSection];
+            if (![miniplayerSection hasSuffix:@"\n"]) [s appendString:@"\n"];
+        }
+
         NSString *selPath = [UYTDocDir() stringByAppendingPathComponent:@"uYouUnrecognizedSelector.log"];
         if ([[NSFileManager defaultManager] fileExistsAtPath:selPath]) {
             NSString *selText = [NSString stringWithContentsOfFile:selPath encoding:NSUTF8StringEncoding error:nil] ?: @"(unreadable)";

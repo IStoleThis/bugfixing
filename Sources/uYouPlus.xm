@@ -1400,63 +1400,8 @@ static BOOL YouSliderIsEnabled(void) {
 - (BOOL)shouldEnablePlayerBarOnlyOnPause { return NO; }
 %end
 
-// The Shorts filter looks at the text inside the renderers through UYTFeedText.h (a search of the serialized renderer, remembered
-// per renderer) instead of -description, which formats every byte on its own and is slow.
-static NSMutableArray <YTIItemSectionRenderer *> *filteredShortsArray(NSArray <YTIItemSectionRenderer *> *array) {
-    if (![[NSUserDefaults standardUserDefaults] boolForKey:@"hideShortsCells"] || !array) {
-        return [array mutableCopy];
-    }
-    NSMutableArray <YTIItemSectionRenderer *> *newArray = [array mutableCopy];
-    NSIndexSet *removeIndexes = [newArray indexesOfObjectsPassingTest:^BOOL(YTIItemSectionRenderer *sectionRenderer, NSUInteger idx, BOOL *stop) {
-        if ([sectionRenderer isKindOfClass:%c(YTIShelfRenderer)]) {
-            YTIShelfSupportedRenderers *content = ((YTIShelfRenderer *)sectionRenderer).content;
-            YTIHorizontalListRenderer *horizontalListRenderer = content.horizontalListRenderer;
-            NSMutableArray <YTIHorizontalListSupportedRenderers *> *itemsArray = horizontalListRenderer.itemsArray;
-            NSIndexSet *removeItemsArrayIndexes = [itemsArray indexesOfObjectsPassingTest:^BOOL(YTIHorizontalListSupportedRenderers *horizontalListSupportedRenderers, NSUInteger idx2, BOOL *stop2) {
-                YTIElementRenderer *elementRenderer = horizontalListSupportedRenderers.elementRenderer;
-                BOOL hasShorts = UYTFeedHas(elementRenderer, UYTFeedFlagShortsShelf | UYTFeedFlagShortsCell);
-                if (hasShorts) *stop2 = YES;
-                return hasShorts;
-            }];
-            return removeItemsArrayIndexes.count > 0;
-        }
-        if ([sectionRenderer isKindOfClass:%c(YTIItemSectionRenderer)]) {
-            if (UYTFeedHas(sectionRenderer, UYTFeedFlagShortsShelf))
-                return YES;
-            NSMutableArray <YTIItemSectionSupportedRenderers *> *contentsArray = sectionRenderer.contentsArray;
-            for (YTIItemSectionSupportedRenderers *supported in contentsArray) {
-                if (UYTFeedHas(supported.elementRenderer, UYTFeedFlagShortsShelf | UYTFeedFlagShortsCell)) {
-                    return YES;
-                }
-            }
-        }
-        return NO;
-    }];
-    [newArray removeObjectsAtIndexes:removeIndexes];
-    return newArray;
-}
-
-%hook YTInnerTubeCollectionViewController
-- (void)displaySectionsWithReloadingSectionControllerByRenderer:(id)renderer {
-    if ([[NSUserDefaults standardUserDefaults] boolForKey:@"hideShortsCells"]) {
-        NSMutableArray *sectionRenderers = [self valueForKey:@"_sectionRenderers"];
-        if (sectionRenderers && [sectionRenderers isKindOfClass:[NSArray class]]) {
-            [self setValue:filteredShortsArray(sectionRenderers) forKey:@"_sectionRenderers"];
-        }
-    }
-    %orig;
-}
-
-- (void)addSectionsFromArray:(NSArray <YTIItemSectionRenderer *> *)array {
-    if ([[NSUserDefaults standardUserDefaults] boolForKey:@"hideShortsCells"] && array) {
-        %orig(
-            filteredShortsArray(array)
-        );
-    } else {
-        %orig;
-    }
-}
-%end
+// Hiding Shorts cells (uYou's "Hide Shorts Cells" switch) is in HideShortsCells.xm: it takes the Shorts items out of the feed's data
+// one by one, so the rest of a row stays and no blank space is left.
 
 %hook _ASDisplayView
 - (void)didMoveToWindow {

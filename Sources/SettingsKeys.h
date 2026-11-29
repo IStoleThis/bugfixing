@@ -39,7 +39,7 @@ NSArray *NSUserDefaultsCopyKeys = @[
     kHideChannelHeaderLinks, kiPhoneLayout, kBigYTMiniPlayer,
     kAutoHideHomeBar, kHideSubscriptionsNotificationBadge,
     kNewSettingsUI, kFlex, kGoogleSigninFix, kHideYouTubeFeatured,
-    kCastingStayOnCast, kCastingDiagnostics,
+    kCastingStayOnCast, kCastingDiagnostics, kMiniplayerExpandAssist,
 
     @"showedWelcomeVC", @"hideShortsTab", @"hideCreateTab", @"hideUYouTab",
     @"hideCastButton", @"relatedVideosAtTheEndOfYTVideos",
@@ -77,6 +77,7 @@ NSDictionary *NSUserDefaultsCopyKeysDefaults = @{
     @"hideCreateTab": @1,
     @"hideUYouTab": @1,
     @"hideYouTubeFeatured_enabled": @1,
+    @"miniplayerExpandAssist_enabled": @1,
     @"inline_muted_playback_enabled": @5,
     @"newSettingsUI_enabled": @1,
     @"DEMC_safeAreaConstant": @21.5,
