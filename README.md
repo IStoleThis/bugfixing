@@ -47,6 +47,8 @@
 
 These builds are not signed for your device: AltStore and SideStore sign them with your Apple ID as they install them (with a free Apple ID the app has to be refreshed every 7 days), and Feather signs them with the certificate you imported. If a button says the source can't be loaded, no build has been published from this fork yet.
 
+**Open YouTube links in the app.** The build includes the *Open in YouTube* Safari extension (from [BillyCurtis/OpenYouTubeSafariExtension](https://github.com/BillyCurtis/OpenYouTubeSafariExtension); this fork does not change it). iOS leaves a new Safari extension switched off: in **Settings → Apps → Safari → Extensions**, tap *Open in YouTube*, turn on *Allow Extension*, and allow it for youtube.com. After that, when a YouTube video, Short, live stream or playlist link opens in Safari (where links from Messages, Mail and Notes go if Safari is your default browser), the extension passes it to the app and iOS asks you to confirm before the app opens; that confirmation comes from iOS and cannot be skipped. Other YouTube pages (channels, search and so on) are handed to the app as well, but whether the app lands on the right page for those has not been checked. iOS does not let a sideloaded app claim youtube.com links itself, which is why an extension is needed; it works only in Safari, not in other browsers and generally not in the in-app browsers of other apps. If the App Store YouTube app is also installed, iOS may send the link to that one instead.
+
 ## Lightweight Alternative - YouMod
 
 <details>
