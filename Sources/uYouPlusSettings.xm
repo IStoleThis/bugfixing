@@ -532,6 +532,27 @@ NSString *cacheDescription = [NSString stringWithFormat:@"%@", GetCacheSize()];
     SWITCH2(LOC(@"HIDE_SHORTS_TAB"), LOC(@"RESTART_REQUIRED"), @"hideShortsTab");
     SWITCH2(LOC(@"HIDE_CREATE_TAB"), LOC(@"RESTART_REQUIRED"), @"hideCreateTab");
     SWITCH2(LOC(@"HIDE_UYOU"), LOC(@"RESTART_REQUIRED"), @"hideUYouTab");
+    // iSponsorBlock's button in the top bar (uYouPlusHideiSponsorBlockButton.xm), hidden by default in this fork, and a way to reach
+    // iSponsorBlock's own settings without it. Listed only when the build includes iSponsorBlock.
+    Class iSponsorBlockSettingsClass = NSClassFromString(@"SponsorBlockSettingsController");
+    if (iSponsorBlockSettingsClass) {
+        SWITCH(LOC(@"HIDE_ISPONSORBLOCK"), LOC(@"HIDE_ISPONSORBLOCK_DESC"), kHideiSponsorBlockButton);
+        YTSettingsSectionItem *iSponsorBlockSettings = [%c(YTSettingsSectionItem)
+            itemWithTitle:LOC(@"ISPONSORBLOCK_SETTINGS")
+            titleDescription:LOC(@"ISPONSORBLOCK_SETTINGS_DESC")
+            accessibilityIdentifier:nil
+            detailTextBlock:nil
+            selectBlock:^BOOL (YTSettingsCell *cell, NSUInteger arg1) {
+                // iSponsorBlock's screen closes itself with an X that dismisses it, so it is shown the way iSponsorBlock shows it:
+                // in a navigation controller of its own, presented over the settings.
+                UIViewController *iSponsorBlockController = [[iSponsorBlockSettingsClass alloc] init];
+                UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:iSponsorBlockController];
+                [settingsViewController presentViewController:navigationController animated:YES completion:nil];
+                return YES;
+            }
+        ];
+        [sectionItems addObject:iSponsorBlockSettings];
+    }
     SWITCH3(
         LOC(@"LOW_CONTRAST_MODE"),
         LOC(@"LOW_CONTRAST_MODE_DESC"),
@@ -866,6 +887,10 @@ NSString *cacheDescription = [NSString stringWithFormat:@"%@", GetCacheSize()];
     SWITCH2(LOC(@"FIX_PLAYBACK_ISSUES"), LOC(@"FIX_PLAYBACK_ISSUES_DESC"), kFixPlaybackIssues);
     SWITCH2(LOC(@"CASTING_STAY_ON_CAST"), LOC(@"CASTING_STAY_ON_CAST_DESC"), kCastingStayOnCast);
     SWITCH2(LOC(@"CASTING_DIAGNOSTICS"), LOC(@"CASTING_DIAGNOSTICS_DESC"), kCastingDiagnostics);
+    // uYouPlusCastingSponsorBlock.xm; read on every skip, so no restart. Listed only when the build includes iSponsorBlock.
+    if (NSClassFromString(@"SponsorBlockSettingsController")) {
+        SWITCH(LOC(@"CASTING_SPONSORBLOCK"), LOC(@"CASTING_SPONSORBLOCK_DESC"), kCastingSponsorBlock);
+    }
     SWITCH3(
         LOC(@"FAKE_PREMIUM"),
         LOC(@"FAKE_PREMIUM_DESC"),
@@ -950,6 +975,12 @@ NSString *cacheDescription = [NSString stringWithFormat:@"%@", GetCacheSize()];
     SWITCH(LOC(@"HIDE_PLAY_NEXT_IN_QUEUE"), LOC(@"HIDE_PLAY_NEXT_IN_QUEUE_DESC"), kHidePlayNextInQueue);
     SWITCH2(LOC(@"HIDE_COMMUNITY_POSTS"), LOC(@"HIDE_COMMUNITY_POSTS_DESC"), kHideCommunityPosts);
     SWITCH(LOC(@"HIDE_YOUTUBE_FEATURED"), LOC(@"HIDE_YOUTUBE_FEATURED_DESC"), kHideYouTubeFeatured);
+    // HideYouTubeFeatured.xm and uYouPlusMutedFeedPreviews.xm; both are read each time, so no restart.
+    SWITCH(LOC(@"HIDE_COMMUNITIES_SHELF"), LOC(@"HIDE_COMMUNITIES_SHELF_DESC"), kHideCommunitiesShelf);
+    SWITCH(LOC(@"MUTE_VIDEO_PREVIEWS"), LOC(@"MUTE_VIDEO_PREVIEWS_DESC"), kMuteVideoPreviews);
+    // uYouPlusFitShelfCards.xm and uYouPlusRotateButtonFix.xm; both are read each time, so no restart.
+    SWITCH(LOC(@"FIT_SHELF_CARDS"), LOC(@"FIT_SHELF_CARDS_DESC"), kFitShelfCards);
+    SWITCH(LOC(@"FIX_ROTATE_BUTTON"), LOC(@"FIX_ROTATE_BUTTON_DESC"), kFixRotateButton);
     SWITCH2(LOC(@"HIDE_HEADER_LINKS_UNDER_PROFILE"), LOC(@"HIDE_HEADER_LINKS_UNDER_PROFILE_DESC"), kHideChannelHeaderLinks);
     SWITCH2(LOC(@"IPHONE_LAYOUT"), LOC(@"IPHONE_LAYOUT_DESC"), kiPhoneLayout);
     SWITCH2(LOC(@"NEW_MINIPLAYER_STYLE"), LOC(@"NEW_MINIPLAYER_STYLE_DESC"), kBigYTMiniPlayer);

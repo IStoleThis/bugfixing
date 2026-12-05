@@ -117,6 +117,9 @@
 
 "HIDE_UYOU" = "Hide uYou tab";
 "HIDE_ISPONSORBLOCK" = "Ocultar o botão iSponsorBlock";
+"HIDE_ISPONSORBLOCK_DESC" = "Removes iSponsorBlock's button from the top bar, next to the cast and search buttons. Its settings are under iSponsorBlock Settings below. Applies the next time a page is opened.";
+"ISPONSORBLOCK_SETTINGS" = "iSponsorBlock Settings";
+"ISPONSORBLOCK_SETTINGS_DESC" = "Opens iSponsorBlock's own settings: which segments to skip, the skip notice, the channel whitelist and the buttons in the player.";
 
 "CAST_CONFIRM" = "Alerta de confirmação antes de transmitir (YTCastConfirm)";
 "CAST_CONFIRM_DESC" = "Mostra um alerta de confirmação antes da transmissão para evitar o sequestro acidental da TV.";
@@ -317,6 +320,8 @@
 "CASTING_STAY_ON_CAST_DESC" = "Stops YouTube from moving a cast over to the TV's own YouTube app (Media Hub), which can end the cast after a few seconds and start ads on the TV. Also keeps the cast running when you swipe the player down or start another video. Turn this off if casting gets worse.";
 "CASTING_DIAGNOSTICS" = "Casting Diagnostics";
 "CASTING_DIAGNOSTICS_DESC" = "Records what happens to a cast, and turns on the Cast SDK's own log, so both can be added to the Debug Logs export. Nothing is sent anywhere.";
+"CASTING_SPONSORBLOCK" = "SponsorBlock While Casting";
+"CASTING_SPONSORBLOCK_DESC" = "Skips SponsorBlock segments on the TV while casting, with fixes for casting: each skip lands just past the end of the segment (the TV only takes whole seconds), a skip the TV missed is sent again, and the channel whitelist checks the video on the TV. Each skip is also added to the casting diagnostics. With this off, iSponsorBlock runs unchanged.";
 "FAKE_PREMIUM" = "Fake Premium";
 "FAKE_PREMIUM_DESC" = "Uses Premium logo and creates fake buttons in the You tab.";
 "FAKE_PREMIUM_WARNING" = "The *You* Tab doesn't exist in v%@, fake buttons will not be created.\nBut the *Fake Premium Logo* will still work.";
@@ -335,6 +340,14 @@
 "HIDE_YOUTUBE_FEATURED_DESC" = "Hides YouTube's own \"YouTube featured\" promo shelf (for example \"Your home for ...\") on the Home feed. Applies the next time the feed loads.";
 "MINIPLAYER_EXPAND_ASSIST" = "Miniplayer Tap-to-Expand Assist";
 "MINIPLAYER_EXPAND_ASSIST_DESC" = "Helps bring the shrunken miniplayer back to full size when tapping it does nothing. Turn this off if the miniplayer misbehaves.";
+"HIDE_COMMUNITIES_SHELF" = "Hide Community Post Shelves";
+"HIDE_COMMUNITIES_SHELF_DESC" = "Hides the community post shelves on the Home feed (\"Communities you may like\" and \"<channel>'s Community\"). Their post cards can come out wider than the screen, with half of the picture cut off. Applies the next time the feed loads.";
+"MUTE_VIDEO_PREVIEWS" = "Mute Video Previews";
+"MUTE_VIDEO_PREVIEWS_DESC" = "Video previews in the feeds (Home, Subscriptions, Search) always play without sound, also after a volume button is pressed, and their speaker button is hidden. Opening the video plays it with sound as usual.";
+"FIT_SHELF_CARDS" = "Fit Shelf Cards to the Screen";
+"FIT_SHELF_CARDS_DESC" = "Cards in sideways shelves, such as community posts on the Home feed, are kept within the screen instead of running off the right edge: a card that would be wider is laid out at the width of the screen, with its picture scaled to fit. Experimental.";
+"FIX_ROTATE_BUTTON" = "Fix the Rotate Button";
+"FIX_ROTATE_BUTTON_DESC" = "uYou's rotate button in the player no longer forces the screen to one landscape side, which could show the video upside down. It still opens fullscreen, on the side the phone is held in.";
 "HIDE_HEADER_LINKS_UNDER_PROFILE" = "Hide Header Links under channel profile";
 "HIDE_HEADER_LINKS_UNDER_PROFILE_DESC" = "Hides the Header Links under any channel profile.";
 "AUTO_HIDE_HOME_INDICATOR" = "Auto-Hide Home Indicator";
