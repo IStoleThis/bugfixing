@@ -6,6 +6,7 @@
 #import "SettingsKeys.h"
 #import "AppIconOptionsController.h"
 #import "UYTLog.h"
+#import "UYTAIScreenshotStudio.h"
 
 #define VERSION_STRING [[NSString stringWithFormat:@"%@", @(OS_STRINGIFY(TWEAK_VERSION))] stringByReplacingOccurrencesOfString:@"\"" withString:@""]
 #define SHOW_RELAUNCH_YT_SNACKBAR [[%c(GOOHUDManagerInternal) sharedInstance] showMessageMainThread:[%c(YTHUDMessage) messageWithText:LOC(@"RESTART_YOUTUBE")]]
@@ -135,7 +136,21 @@ extern NSBundle *uYouPlusBundle();
             return [%c(YTUIUtils) openURL:[NSURL URLWithString:@""]];
         }
     ];
+
     [sectionItems addObject:version];
+
+    YTSettingsSectionItem *aiScreenshotStudio = [%c(YTSettingsSectionItem)
+        itemWithTitle:@"AI Screenshot Studio"
+        titleDescription:@"Create research projects and capture YouTube screenshots"
+        accessibilityIdentifier:nil
+        detailTextBlock:nil
+        selectBlock:^BOOL (YTSettingsCell *cell, NSUInteger arg1) {
+            UYTAIScreenshotStudioController *studio = [[UYTAIScreenshotStudioController alloc] initWithStyle:UITableViewStyleInsetGrouped];
+            [settingsViewController.navigationController pushViewController:studio animated:YES];
+            return YES;
+        }
+    ];
+    [sectionItems addObject:aiScreenshotStudio];
 
     YTSettingsSectionItem *bug = [%c(YTSettingsSectionItem)
         itemWithTitle:LOC(@"REPORT_AN_ISSUE")
