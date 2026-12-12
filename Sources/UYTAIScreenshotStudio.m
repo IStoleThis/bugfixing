@@ -1,4 +1,5 @@
 #import "UYTAIScreenshotStudio.h"
+#import "UYTAIQwenModelController.h"
 
 @interface UYTAIScreenshotStudioController ()
 @property (nonatomic, strong) NSMutableArray<NSMutableDictionary *> *projects;
@@ -83,6 +84,10 @@
     UIAlertController *sheet = [UIAlertController alertControllerWithTitle:project[@"name"] message:@"Project workspace" preferredStyle:UIAlertControllerStyleActionSheet];
     [sheet addAction:[UIAlertAction actionWithTitle:@"Capture YouTube Screen" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
         [self captureScreenForProject:project];
+    }]];
+    [sheet addAction:[UIAlertAction actionWithTitle:@"Qwen Local Model" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+        UYTAIQwenModelController *modelController = [[UYTAIQwenModelController alloc] init];
+        [self.navigationController pushViewController:modelController animated:YES];
     }]];
     [sheet addAction:[UIAlertAction actionWithTitle:@"Export Screenshots" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
         [self exportProject:project];
