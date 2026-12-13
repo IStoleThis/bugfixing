@@ -34,7 +34,8 @@
     self.composerView.layer.borderWidth = 1;
     self.composerView.layer.borderColor = UIColor.separatorColor.CGColor;
     self.composerView.layer.cornerRadius = 9;
-    self.composerView.text = @"Ask Qwen about your research…";\n    self.composerView.delegate = self;
+    self.composerView.text = @"Ask Qwen about your research…";
+    self.composerView.delegate = self;
     self.sendButton = [UIButton buttonWithType:UIButtonTypeSystem];
     [self.sendButton setTitle:@"Send" forState:UIControlStateNormal];
     [self.sendButton addTarget:self action:@selector(sendMessage) forControlEvents:UIControlEventTouchUpInside];
