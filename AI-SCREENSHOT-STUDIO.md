@@ -12,6 +12,7 @@ The feature is being developed as an on-device visual research workspace for eng
 - Qwen3-VL model manager with sequential downloads of the language model and matching vision encoder.
 - SHA-256 verification for both downloaded GGUF files.
 - Qwen3-VL chat UI with an image attachment picker for PNG/JPEG screenshots.
+- Direct project flow: choose a saved screenshot from a project and open it in Qwen3-VL for local analysis.
 - Objective-C++ llama.cpp multimodal runtime integration using `libmtmd` image tokenization and evaluation.
 
 ## Selected local model
