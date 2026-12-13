@@ -40,11 +40,18 @@ struct ContentView: View {
         NavigationStack {
             Group {
                 if library.songs.isEmpty {
-                    ContentUnavailableView(
-                        "Your music library is empty",
-                        systemImage: "music.note.list",
-                        description: Text("Import an audio file to start a practice project.")
-                    )
+                    VStack(spacing: 12) {
+                        Image(systemName: "music.note.list")
+                            .font(.system(size: 42))
+                            .foregroundStyle(.secondary)
+                        Text("Your music library is empty")
+                            .font(.headline)
+                        Text("Import an audio file to start a practice project.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .padding()
                 } else {
                     List {
                         ForEach(library.songs) { song in
@@ -70,7 +77,7 @@ struct ContentView: View {
             }
             .navigationTitle("My Songs")
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem(placement: .navigationBarTrailing) {
                     Button { showingImporter = true } label: {
                         Image(systemName: "plus")
                     }
