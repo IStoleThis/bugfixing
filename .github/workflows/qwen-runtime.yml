@@ -68,11 +68,11 @@ jobs:
           {
             echo "## Qwen runtime build"
             echo "- Runner: macOS 15"
-            echo "- Requested llama.cpp ref: `$LLAMA_CPP_REF`"
+            echo "- Requested llama.cpp ref: ${LLAMA_CPP_REF}"
             if [ -f vendor/llama.cpp/LLAMA_CPP_COMMIT ]; then
-              echo "- Resolved commit: `$(cat vendor/llama.cpp/LLAMA_CPP_COMMIT)`"
+              echo "- Resolved commit: $(cat vendor/llama.cpp/LLAMA_CPP_COMMIT)"
             fi
             if [ -f llama-ios-arm64-metal.zip.sha256 ]; then
-              echo "- XCFramework SHA-256: `$(cut -d ' ' -f 1 llama-ios-arm64-metal.zip.sha256)`"
+              echo "- XCFramework SHA-256: $(cut -d ' ' -f 1 llama-ios-arm64-metal.zip.sha256)"
             fi
           } >> "$GITHUB_STEP_SUMMARY"
