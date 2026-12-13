@@ -1,5 +1,6 @@
 #import "UYTAIScreenshotStudio.h"
 #import "UYTAIQwenModelController.h"
+#import "UYTAIQwenChatController.h"
 
 @interface UYTAIScreenshotStudioController ()
 @property (nonatomic, strong) NSMutableArray<NSMutableDictionary *> *projects;
@@ -85,6 +86,9 @@
     [sheet addAction:[UIAlertAction actionWithTitle:@"Capture YouTube Screen" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
         [self captureScreenForProject:project];
     }]];
+    [sheet addAction:[UIAlertAction actionWithTitle:@"Analyze Project Screenshot" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+        [self chooseScreenshotForAnalysis:project];
+    }]];
     [sheet addAction:[UIAlertAction actionWithTitle:@"Qwen Local Model" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
         UYTAIQwenModelController *modelController = [[UYTAIQwenModelController alloc] init];
         [self.navigationController pushViewController:modelController animated:YES];
@@ -97,6 +101,27 @@
         sheet.popoverPresentationController.barButtonItem = self.navigationItem.rightBarButtonItem;
     }
     [self presentViewController:sheet animated:YES completion:nil];
+}
+
+- (void)chooseScreenshotForAnalysis:(NSDictionary *)project {
+    NSArray *items = project[@"screenshots"];
+    if (!items.count) { [self showMessage:@"Capture a YouTube screenshot in this project first."]; return; }
+    UIAlertController *picker = [UIAlertController alertControllerWithTitle:@"Choose Screenshot" message:@"Select a saved project image to analyze locally." preferredStyle:UIAlertControllerStyleActionSheet];
+    for (NSDictionary *item in [items reverseObjectEnumerator]) {
+        NSString *filename = item[@"file"];
+        NSString *title = filename.lastPathComponent ?: @"Screenshot";
+        [picker addAction:[UIAlertAction actionWithTitle:title style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+            NSString *directory = [self.rootPath stringByAppendingPathComponent:project[@"id"]];
+            NSString *path = [directory stringByAppendingPathComponent:filename];
+            NSData *imageData = [NSData dataWithContentsOfFile:path options:NSDataReadingMappedIfSafe error:nil];
+            if (!imageData.length) { [self showMessage:@"The selected screenshot could not be read."]; return; }
+            UYTAIQwenChatController *chat = [[UYTAIQwenChatController alloc] initWithImageData:imageData];
+            [self.navigationController pushViewController:chat animated:YES];
+        }]];
+    }
+    [picker addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    if (picker.popoverPresentationController) picker.popoverPresentationController.barButtonItem = self.navigationItem.rightBarButtonItem;
+    [self presentViewController:picker animated:YES completion:nil];
 }
 
 - (void)captureScreenForProject:(NSMutableDictionary *)project {
