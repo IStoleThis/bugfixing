@@ -43,7 +43,10 @@ static NSString * const UYQwenExpectedSHA256 = @"d2387ca2dbfee2ffabce7120d3770da
     self.downloadButton = [UIButton buttonWithType:UIButtonTypeSystem];
     [self.downloadButton setTitle:@"Download Qwen (about 1.28 GB)" forState:UIControlStateNormal];
     [self.downloadButton addTarget:self action:@selector(startDownload) forControlEvents:UIControlEventTouchUpInside];
-    self.chatButton = [UIButton buttonWithType:UIButtonTypeSystem];\n    [self.chatButton setTitle:@"Open Local Qwen Chat" forState:UIControlStateNormal];\n    [self.chatButton addTarget:self action:@selector(openChat) forControlEvents:UIControlEventTouchUpInside];\n    self.deleteButton = [UIButton buttonWithType:UIButtonTypeSystem];
+    self.chatButton = [UIButton buttonWithType:UIButtonTypeSystem];
+    [self.chatButton setTitle:@"Open Local Qwen Chat" forState:UIControlStateNormal];
+    [self.chatButton addTarget:self action:@selector(openChat) forControlEvents:UIControlEventTouchUpInside];
+    self.deleteButton = [UIButton buttonWithType:UIButtonTypeSystem];
     [self.deleteButton setTitle:@"Delete Local Model" forState:UIControlStateNormal];
     [self.deleteButton setTitleColor:UIColor.systemRedColor forState:UIControlStateNormal];
     [self.deleteButton addTarget:self action:@selector(deleteModel) forControlEvents:UIControlEventTouchUpInside];
@@ -144,7 +147,8 @@ static NSString * const UYQwenExpectedSHA256 = @"d2387ca2dbfee2ffabce7120d3770da
                 ? @"The Q4_K_M model is saved locally. Inference is not active yet: this tweak still needs the llama.cpp iOS/Metal library integrated and device-tested."
                 : @"The downloaded file did not match the published SHA-256 checksum and was deleted. Please retry.";
             self.downloadButton.enabled = !valid;
-            self.deleteButton.enabled = valid;\n            self.chatButton.enabled = valid;
+            self.deleteButton.enabled = valid;
+            self.chatButton.enabled = valid;
         });
     });
 }
