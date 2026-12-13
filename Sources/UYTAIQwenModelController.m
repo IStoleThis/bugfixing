@@ -1,4 +1,6 @@
-#import "UYTAIQwenModelController.h"\n#import "UYTAIQwenChatController.h"\n#import "UYTAIQwenRuntime.h"
+#import "UYTAIQwenModelController.h"
+#import "UYTAIQwenChatController.h"
+#import "UYTAIQwenRuntime.h"
 #import <CommonCrypto/CommonDigest.h>
 
 static NSString * const UYQwenModelFilename = @"Qwen3-1.7B-Q4_K_M.gguf";
@@ -10,7 +12,8 @@ static NSString * const UYQwenExpectedSHA256 = @"d2387ca2dbfee2ffabce7120d3770da
 @property (nonatomic, strong) UILabel *detailLabel;
 @property (nonatomic, strong) UIProgressView *progressView;
 @property (nonatomic, strong) UIButton *downloadButton;
-@property (nonatomic, strong) UIButton *deleteButton;\n@property (nonatomic, strong) UIButton *chatButton;
+@property (nonatomic, strong) UIButton *deleteButton;
+@property (nonatomic, strong) UIButton *chatButton;
 @property (nonatomic, strong) NSURLSession *session;
 @property (nonatomic, strong) NSURLSessionDownloadTask *downloadTask;
 @property (nonatomic, copy) NSString *modelPath;
