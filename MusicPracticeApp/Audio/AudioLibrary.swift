@@ -22,6 +22,8 @@ final class AudioLibrary: ObservableObject {
     }
 
     init() {
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [.mixWithOthers])
+        try? AVAudioSession.sharedInstance().setActive(true)
         try? FileManager.default.createDirectory(at: songsDirectory, withIntermediateDirectories: true)
         loadLibrary()
     }
