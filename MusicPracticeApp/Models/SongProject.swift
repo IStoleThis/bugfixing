@@ -43,3 +43,32 @@ struct StemAsset: Identifiable, Codable, Equatable {
         self.confidence = confidence
     }
 }
+
+
+/// Replaceable boundary for an on-device source-separation model.
+/// Implementations must return only stems actually produced by the model.
+protocol OnDeviceStemSeparationService {
+    func separate(audioURL: URL) async throws -> [StemAsset]
+}
+
+/// A timestamped detected note from a monophonic or polyphonic guitar transcription.
+struct GuitarNoteEvent: Identifiable, Codable, Equatable {
+    let id: UUID
+    var midiPitch: Int
+    var startTime: TimeInterval
+    var duration: TimeInterval
+    var confidence: Double
+
+    init(id: UUID = UUID(), midiPitch: Int, startTime: TimeInterval, duration: TimeInterval, confidence: Double) {
+        self.id = id
+        self.midiPitch = midiPitch
+        self.startTime = startTime
+        self.duration = duration
+        self.confidence = confidence
+    }
+}
+
+/// A replaceable boundary for converting an isolated guitar recording into note events.
+protocol GuitarTranscriptionService {
+    func transcribe(audioURL: URL) async throws -> [GuitarNoteEvent]
+}
