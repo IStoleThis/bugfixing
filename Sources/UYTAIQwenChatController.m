@@ -16,6 +16,12 @@
 
 @implementation UYTAIQwenChatController
 
+- (instancetype)initWithImageData:(NSData *)imageData {
+    self = [super init];
+    if (self) _selectedImageData = imageData;
+    return self;
+}
+
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.title = @"Qwen3-VL Local Chat";
@@ -30,7 +36,7 @@
     self.statusLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleFootnote];
     self.statusLabel.textColor = UIColor.secondaryLabelColor;
     self.statusLabel.numberOfLines = 0;
-    self.statusLabel.text = [UYTAIQwenRuntime sharedRuntime].isLoaded ? @"Qwen3-VL loaded · local vision and text" : @"Qwen3-VL is not loaded";
+    self.statusLabel.text = self.selectedImageData ? @"Project screenshot attached · local image analysis" : ([UYTAIQwenRuntime sharedRuntime].isLoaded ? @"Qwen3-VL loaded · local vision and text" : @"Qwen3-VL is not loaded");
     self.transcriptView = [[UITextView alloc] init];
     self.transcriptView.editable = NO;
     self.transcriptView.font = [UIFont preferredFontForTextStyle:UIFontTextStyleBody];
