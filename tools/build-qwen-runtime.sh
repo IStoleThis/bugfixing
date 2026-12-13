@@ -21,6 +21,17 @@ RESOLVED_REF="$(git -C "$VENDOR" rev-parse HEAD)"
 echo "$RESOLVED_REF" > "$VENDOR/LLAMA_CPP_COMMIT"
 
 cd "$VENDOR"
+# This app uses the text-only Qwen3 Instruct model; omit the optional multimodal
+# helper library, which pulls Wuffs image-decoder symbols into the iOS link.
+python3 - <<'PY'
+from pathlib import Path
+p = Path("build-xcframework.sh")
+t = p.read_text()
+old = "LLAMA_BUILD_MTMD=ON"
+if old not in t:
+    raise SystemExit("Could not find expected LLAMA_BUILD_MTMD setting in upstream build script")
+p.write_text(t.replace(old, "LLAMA_BUILD_MTMD=OFF", 1))
+PY
 ./build-xcframework.sh ios-device
 
 FRAMEWORK="$VENDOR/build-apple/llama.xcframework/ios-arm64/llama.framework"
