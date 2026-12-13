@@ -34,7 +34,7 @@ make qwen-runtime
 make package
 ```
 
-`tools/build-qwen-runtime.sh` clones the official `ggml-org/llama.cpp` repository, resolves the selected ref (default `master`) to a concrete commit, records that commit in `vendor/llama.cpp/LLAMA_CPP_COMMIT`, and runs the upstream `build-xcframework.sh ios-device` Metal build. Set `LLAMA_CPP_REF` to a reviewed tag or commit to pin a known version. The generated framework is local build output and is not committed to this repository. The Makefile detects and embeds it when present. The bridge compiles in a clear unavailable state when the framework headers are absent.
+`tools/build-qwen-runtime.sh` clones the official `ggml-org/llama.cpp` repository, resolves the selected ref (default `master`) to a concrete commit, records that commit in `vendor/llama.cpp/LLAMA_CPP_COMMIT`, and runs the upstream `build-xcframework.sh ios-device` Metal build. Set `LLAMA_CPP_REF` to a reviewed tag or commit to pin a known version. The upstream XCFramework script currently sets an iOS 16.4 deployment minimum, so the Qwen runtime requires iOS 16.4 or later. The generated framework is local build output and is not committed to this repository. The Makefile detects and embeds it alongside Alderis when present. The bridge compiles in a clear unavailable state when the framework headers are absent.
 
 The first inference implementation is intentionally single-turn: chat history is not yet retained between prompts, streaming tokens are not yet displayed, and memory/performance still require validation on the iPhone 13 Pro. Do not present the model as usable for chat until that runtime is linked and tested.
 
