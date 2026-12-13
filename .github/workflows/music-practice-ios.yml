@@ -1,0 +1,21 @@
+name: Music Practice iOS Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/music-practice-app
+    paths:
+      - "MusicPracticeApp/**"
+      - ".github/workflows/music-practice-ios.yml"
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode
+        run: xcodebuild -version
+      - name: Build iOS simulator app
+        run: |
+          xcodebuild -project MusicPracticeApp/MusicPracticeApp.xcodeproj -scheme MusicPracticeApp -sdk iphonesimulator -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
