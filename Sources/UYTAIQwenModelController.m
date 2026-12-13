@@ -70,7 +70,7 @@ static NSString * const UYQwenExpectedSHA256 = @"d2387ca2dbfee2ffabce7120d3770da
         NSDictionary *attributes = [[NSFileManager defaultManager] attributesOfItemAtPath:self.modelPath error:nil];
         unsigned long long bytes = [attributes[NSFileSize] unsignedLongLongValue];
         self.statusLabel.text = @"Qwen model downloaded";
-        self.detailLabel.text = [NSString stringWithFormat:@"Stored locally in the app sandbox (%0.2f GB).\n\nThe model is not sent to a server for inference. The llama.cpp iOS/Metal runtime still needs to be linked into the tweak before chat or model loading can be enabled.", bytes / 1000000000.0];
+        self.detailLabel.text = [NSString stringWithFormat:@"Stored locally in the app sandbox (%0.2f GB).\n\nPrompts are processed on-device once the llama.cpp iOS/Metal framework is linked in the build. Open Local Qwen Chat to load the model and start a session.", bytes / 1000000000.0];
         self.downloadButton.enabled = NO;
         self.deleteButton.enabled = YES;
     } else {
@@ -96,7 +96,12 @@ static NSString * const UYQwenExpectedSHA256 = @"d2387ca2dbfee2ffabce7120d3770da
     [self.downloadTask resume];
 }
 
-- (void)openChat {\n    UYTAIQwenChatController *chat = [[UYTAIQwenChatController alloc] init];\n    [self.navigationController pushViewController:chat animated:YES];\n}\n\n- (void)deleteModel {
+- (void)openChat {
+    UYTAIQwenChatController *chat = [[UYTAIQwenChatController alloc] init];
+    [self.navigationController pushViewController:chat animated:YES];
+}
+
+- (void)deleteModel {
     UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Delete Qwen model?" message:@"This removes the downloaded model file from this app. You can download it again later." preferredStyle:UIAlertControllerStyleAlert];
     [alert addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
     [alert addAction:[UIAlertAction actionWithTitle:@"Delete" style:UIAlertActionStyleDestructive handler:^(UIAlertAction *action) {
@@ -144,7 +149,7 @@ static NSString * const UYQwenExpectedSHA256 = @"d2387ca2dbfee2ffabce7120d3770da
             self.progressView.progress = valid ? 1.0 : 0.0;
             self.statusLabel.text = valid ? @"Qwen downloaded and verified" : @"Model verification failed";
             self.detailLabel.text = valid
-                ? @"The Q4_K_M model is saved locally. Inference is not active yet: this tweak still needs the llama.cpp iOS/Metal library integrated and device-tested."
+                ? @"The Q4_K_M model is saved locally and passed to the in-app llama.cpp runtime when you open Local Qwen Chat."
                 : @"The downloaded file did not match the published SHA-256 checksum and was deleted. Please retry.";
             self.downloadButton.enabled = !valid;
             self.deleteButton.enabled = valid;
