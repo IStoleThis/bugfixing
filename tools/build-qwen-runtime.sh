@@ -21,23 +21,21 @@ RESOLVED_REF="$(git -C "$VENDOR" rev-parse HEAD)"
 echo "$RESOLVED_REF" > "$VENDOR/LLAMA_CPP_COMMIT"
 
 cd "$VENDOR"
-# This app uses the text-only Qwen3 Instruct model; omit the optional multimodal
-# helper library, which pulls Wuffs image-decoder symbols into the iOS link.
+# Qwen3-VL requires llama.cpp's multimodal library (libmtmd).
+# The upstream Apple framework combiner currently omits libvendor-wuffs.a,
+# even though libmtmd links vendor::wuffs. Add that archive to the static merge.
 python3 - <<'PY'
 from pathlib import Path
 p = Path("build-xcframework.sh")
 t = p.read_text()
-old = "LLAMA_BUILD_MTMD=ON"
-if old not in t:
-    raise SystemExit("Could not find expected LLAMA_BUILD_MTMD setting in upstream build script")
-t = t.replace(old, "LLAMA_BUILD_MTMD=OFF", 1)
-
-# The upstream XCFramework combiner still lists libmtmd.a unconditionally.
-# Remove that archive too when building this text-only runtime.
-mtmd_archive = '    "${base_dir}/${build_dir}/tools/mtmd/${release_dir}/libmtmd.a"\n'
-if mtmd_archive not in t:
-    raise SystemExit("Could not find the unconditional libmtmd.a entry in upstream build script")
-t = t.replace(mtmd_archive, "", 1)
+if "LLAMA_BUILD_MTMD=ON" not in t:
+    raise SystemExit("Upstream build script does not enable LLAMA_BUILD_MTMD; review the new build script before continuing")
+needle = '"${base_dir}/${build_dir}/vendor/hash/${release_dir}/libvendor-hash.a"'
+addition = '"${base_dir}/${build_dir}/vendor/wuffs/${release_dir}/libvendor-wuffs.a"'
+if addition not in t:
+    if needle not in t:
+        raise SystemExit("Could not find the vendor archive list in upstream build script")
+    t = t.replace(needle, addition + "\\n" + needle, 1)
 p.write_text(t)
 PY
 ./build-xcframework.sh ios-device
