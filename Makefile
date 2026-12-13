@@ -80,7 +80,6 @@ ifneq ($(wildcard $(QWEN_FRAMEWORK)),)
 $(TWEAK_NAME)_EMBED_FRAMEWORKS += $(QWEN_FRAMEWORK)
 endif
 ifneq ($(wildcard $(QWEN_FRAMEWORK)),)
-endif
 $(TWEAK_NAME)_EMBED_BUNDLES = $(wildcard Bundles/*.bundle)
 $(TWEAK_NAME)_EMBED_EXTENSIONS = $(wildcard Extensions/*.appex)
 
@@ -145,4 +144,4 @@ after-stage::
 
 .PHONY: qwen-runtime
 qwen-runtime:
-\t@bash tools/build-qwen-runtime.sh
+	@bash tools/build-qwen-runtime.sh
