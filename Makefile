@@ -26,12 +26,14 @@ $(TWEAK_NAME)_FRAMEWORKS = UIKit Foundation AVFoundation AVKit Photos Accelerate
 QWEN_FRAMEWORK = $(THEOS_PROJECT_DIR)/vendor/llama.cpp/build-apple/llama.xcframework/ios-arm64/llama.framework
 ifneq ($(wildcard $(QWEN_FRAMEWORK)),)
 $(TWEAK_NAME)_FRAMEWORKS += llama Metal MetalKit
-$(TWEAK_NAME)_CFLAGS += -I$(QWEN_FRAMEWORK)/Headers
 $(TWEAK_NAME)_LDFLAGS += -F$(dir $(QWEN_FRAMEWORK))
 $(TWEAK_NAME)_EMBED_FRAMEWORKS += $(QWEN_FRAMEWORK)
 endif
 $(TWEAK_NAME)_LIBRARIES = bz2 c++ iconv z sqlite3
 $(TWEAK_NAME)_CFLAGS = -fobjc-arc -Wno-deprecated-declarations -Wno-unused-but-set-variable -Wno-nullability-completeness -DTWEAK_VERSION=\"$(PACKAGE_VERSION)\"
+ifneq ($(wildcard $(QWEN_FRAMEWORK)),)
+$(TWEAK_NAME)_CFLAGS += -I$(QWEN_FRAMEWORK)/Headers
+endif
 
 export libcolorpicker_ARCHS = arm64
 export libFLEX_ARCHS = arm64
