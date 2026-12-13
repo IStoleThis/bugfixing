@@ -30,7 +30,15 @@ t = p.read_text()
 old = "LLAMA_BUILD_MTMD=ON"
 if old not in t:
     raise SystemExit("Could not find expected LLAMA_BUILD_MTMD setting in upstream build script")
-p.write_text(t.replace(old, "LLAMA_BUILD_MTMD=OFF", 1))
+t = t.replace(old, "LLAMA_BUILD_MTMD=OFF", 1)
+
+# The upstream XCFramework combiner still lists libmtmd.a unconditionally.
+# Remove that archive too when building this text-only runtime.
+mtmd_archive = '    "${base_dir}/${build_dir}/tools/mtmd/${release_dir}/libmtmd.a"\\n'
+if mtmd_archive not in t:
+    raise SystemExit("Could not find the unconditional libmtmd.a entry in upstream build script")
+t = t.replace(mtmd_archive, "", 1)
+p.write_text(t)
 PY
 ./build-xcframework.sh ios-device
 
