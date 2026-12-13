@@ -27,7 +27,6 @@ QWEN_FRAMEWORK = $(THEOS_PROJECT_DIR)/vendor/llama.cpp/build-apple/llama.xcframe
 ifneq ($(wildcard $(QWEN_FRAMEWORK)),)
 $(TWEAK_NAME)_FRAMEWORKS += llama Metal MetalKit
 $(TWEAK_NAME)_LDFLAGS += -F$(dir $(QWEN_FRAMEWORK))
-$(TWEAK_NAME)_EMBED_FRAMEWORKS += $(QWEN_FRAMEWORK)
 endif
 $(TWEAK_NAME)_LIBRARIES = bz2 c++ iconv z sqlite3
 $(TWEAK_NAME)_CFLAGS = -fobjc-arc -Wno-deprecated-declarations -Wno-unused-but-set-variable -Wno-nullability-completeness -DTWEAK_VERSION=\"$(PACKAGE_VERSION)\"
@@ -76,7 +75,12 @@ $(TWEAK_NAME)_INJECT_DYLIBS += $(THEOS_OBJ_DIR)/YTUHD.dylib
 endif
 
 $(TWEAK_NAME)_EMBED_LIBRARIES = $(THEOS_OBJ_DIR)/libcolorpicker.dylib
-$(TWEAK_NAME)_EMBED_FRAMEWORKS = $(_THEOS_LOCAL_DATA_DIR)/$(THEOS_OBJ_DIR_NAME)/install_Alderis.xcarchive/Products/var/jb/Library/Frameworks/Alderis.framework\nifneq ($(wildcard $(QWEN_FRAMEWORK)),)\n$(TWEAK_NAME)_EMBED_FRAMEWORKS += $(QWEN_FRAMEWORK)\nendif
+$(TWEAK_NAME)_EMBED_FRAMEWORKS = $(_THEOS_LOCAL_DATA_DIR)/$(THEOS_OBJ_DIR_NAME)/install_Alderis.xcarchive/Products/var/jb/Library/Frameworks/Alderis.framework
+ifneq ($(wildcard $(QWEN_FRAMEWORK)),)
+$(TWEAK_NAME)_EMBED_FRAMEWORKS += $(QWEN_FRAMEWORK)
+endif
+ifneq ($(wildcard $(QWEN_FRAMEWORK)),)
+endif
 $(TWEAK_NAME)_EMBED_BUNDLES = $(wildcard Bundles/*.bundle)
 $(TWEAK_NAME)_EMBED_EXTENSIONS = $(wildcard Extensions/*.appex)
 
