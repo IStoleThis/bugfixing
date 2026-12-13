@@ -20,8 +20,8 @@ endif
 PACKAGE_NAME = $(TWEAK_NAME)
 PACKAGE_VERSION = $(YOUTUBE_VERSION)-$(UYOU_VERSION)
 
-$(TWEAK_NAME)_FILES := $(wildcard Sources/*.xm) $(wildcard Sources/*.x) $(wildcard Sources/*.m)
-$(TWEAK_NAME)_FRAMEWORKS = UIKit Foundation AVFoundation AVKit Photos Accelerate CoreMotion GameController VideoToolbox Security MediaPlayer JavaScriptCore
+$(TWEAK_NAME)_FILES := $(wildcard Sources/*.xm) $(wildcard Sources/*.x) $(wildcard Sources/*.m) $(wildcard Sources/*.mm)
+$(TWEAK_NAME)_FRAMEWORKS = UIKit Foundation AVFoundation AVKit Photos Accelerate CoreMotion GameController VideoToolbox Security MediaPlayer JavaScriptCore\n\nQWEN_FRAMEWORK = $(THEOS_PROJECT_DIR)/vendor/llama.cpp/build-apple/llama.xcframework/ios-arm64/llama.framework\nifneq ($(wildcard $(QWEN_FRAMEWORK)),)\n$(TWEAK_NAME)_FRAMEWORKS += llama Metal MetalKit\n$(TWEAK_NAME)_CFLAGS += -I$(QWEN_FRAMEWORK)/Headers\n$(TWEAK_NAME)_LDFLAGS += -F$(dir $(QWEN_FRAMEWORK))\n$(TWEAK_NAME)_EMBED_FRAMEWORKS += $(QWEN_FRAMEWORK)\nendif
 $(TWEAK_NAME)_LIBRARIES = bz2 c++ iconv z sqlite3
 $(TWEAK_NAME)_CFLAGS = -fobjc-arc -Wno-deprecated-declarations -Wno-unused-but-set-variable -Wno-nullability-completeness -DTWEAK_VERSION=\"$(PACKAGE_VERSION)\"
 
@@ -128,3 +128,4 @@ endif
 after-stage::
 	@bash tools/stage-ffmpeg.sh "$(THEOS_STAGING_DIR)"
 
+\n.PHONY: qwen-runtime\nqwen-runtime:\n\t@bash tools/build-qwen-runtime.sh\n
