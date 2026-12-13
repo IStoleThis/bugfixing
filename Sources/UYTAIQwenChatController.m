@@ -58,7 +58,15 @@
     if (![UYTAIQwenRuntime sharedRuntime].isLoaded) [self loadModel];
 }
 
-- (void)textViewDidBeginEditing:(UITextView *)textView {\n    if (textView == self.composerView && [textView.text isEqualToString:@"Ask Qwen about your research…"]) textView.text = @"";\n}\n\n- (void)textViewDidEndEditing:(UITextView *)textView {\n    if (textView == self.composerView && textView.text.length == 0) textView.text = @"Ask Qwen about your research…";\n}\n\n- (void)loadModel {
+- (void)textViewDidBeginEditing:(UITextView *)textView {
+    if (textView == self.composerView && [textView.text isEqualToString:@"Ask Qwen about your research…"]) textView.text = @"";
+}
+
+- (void)textViewDidEndEditing:(UITextView *)textView {
+    if (textView == self.composerView && textView.text.length == 0) textView.text = @"Ask Qwen about your research…";
+}
+
+- (void)loadModel {
     self.statusLabel.text = @"Loading local Qwen model…";
     self.sendButton.enabled = NO;
     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
