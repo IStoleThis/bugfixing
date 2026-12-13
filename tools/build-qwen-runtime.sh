@@ -34,7 +34,7 @@ t = t.replace(old, "LLAMA_BUILD_MTMD=OFF", 1)
 
 # The upstream XCFramework combiner still lists libmtmd.a unconditionally.
 # Remove that archive too when building this text-only runtime.
-mtmd_archive = '    "${base_dir}/${build_dir}/tools/mtmd/${release_dir}/libmtmd.a"\\n'
+mtmd_archive = '    "${base_dir}/${build_dir}/tools/mtmd/${release_dir}/libmtmd.a"\n'
 if mtmd_archive not in t:
     raise SystemExit("Could not find the unconditional libmtmd.a entry in upstream build script")
 t = t.replace(mtmd_archive, "", 1)
