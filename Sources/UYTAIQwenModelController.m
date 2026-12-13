@@ -1,4 +1,4 @@
-#import "UYTAIQwenModelController.h"
+#import "UYTAIQwenModelController.h"\n#import "UYTAIQwenChatController.h"\n#import "UYTAIQwenRuntime.h"
 #import <CommonCrypto/CommonDigest.h>
 
 static NSString * const UYQwenModelFilename = @"Qwen3-1.7B-Q4_K_M.gguf";
@@ -10,7 +10,7 @@ static NSString * const UYQwenExpectedSHA256 = @"d2387ca2dbfee2ffabce7120d3770da
 @property (nonatomic, strong) UILabel *detailLabel;
 @property (nonatomic, strong) UIProgressView *progressView;
 @property (nonatomic, strong) UIButton *downloadButton;
-@property (nonatomic, strong) UIButton *deleteButton;
+@property (nonatomic, strong) UIButton *deleteButton;\n@property (nonatomic, strong) UIButton *chatButton;
 @property (nonatomic, strong) NSURLSession *session;
 @property (nonatomic, strong) NSURLSessionDownloadTask *downloadTask;
 @property (nonatomic, copy) NSString *modelPath;
@@ -40,12 +40,12 @@ static NSString * const UYQwenExpectedSHA256 = @"d2387ca2dbfee2ffabce7120d3770da
     self.downloadButton = [UIButton buttonWithType:UIButtonTypeSystem];
     [self.downloadButton setTitle:@"Download Qwen (about 1.28 GB)" forState:UIControlStateNormal];
     [self.downloadButton addTarget:self action:@selector(startDownload) forControlEvents:UIControlEventTouchUpInside];
-    self.deleteButton = [UIButton buttonWithType:UIButtonTypeSystem];
+    self.chatButton = [UIButton buttonWithType:UIButtonTypeSystem];\n    [self.chatButton setTitle:@"Open Local Qwen Chat" forState:UIControlStateNormal];\n    [self.chatButton addTarget:self action:@selector(openChat) forControlEvents:UIControlEventTouchUpInside];\n    self.deleteButton = [UIButton buttonWithType:UIButtonTypeSystem];
     [self.deleteButton setTitle:@"Delete Local Model" forState:UIControlStateNormal];
     [self.deleteButton setTitleColor:UIColor.systemRedColor forState:UIControlStateNormal];
     [self.deleteButton addTarget:self action:@selector(deleteModel) forControlEvents:UIControlEventTouchUpInside];
 
-    UIStackView *stack = [[UIStackView alloc] initWithArrangedSubviews:@[self.statusLabel, self.detailLabel, self.progressView, self.downloadButton, self.deleteButton]];
+    UIStackView *stack = [[UIStackView alloc] initWithArrangedSubviews:@[self.statusLabel, self.detailLabel, self.progressView, self.downloadButton, self.chatButton, self.deleteButton]];
     stack.axis = UILayoutConstraintAxisVertical;
     stack.spacing = 18;
     stack.translatesAutoresizingMaskIntoConstraints = NO;
@@ -90,7 +90,7 @@ static NSString * const UYQwenExpectedSHA256 = @"d2387ca2dbfee2ffabce7120d3770da
     [self.downloadTask resume];
 }
 
-- (void)deleteModel {
+- (void)openChat {\n    UYTAIQwenChatController *chat = [[UYTAIQwenChatController alloc] init];\n    [self.navigationController pushViewController:chat animated:YES];\n}\n\n- (void)deleteModel {
     UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Delete Qwen model?" message:@"This removes the downloaded model file from this app. You can download it again later." preferredStyle:UIAlertControllerStyleAlert];
     [alert addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
     [alert addAction:[UIAlertAction actionWithTitle:@"Delete" style:UIAlertActionStyleDestructive handler:^(UIAlertAction *action) {
@@ -141,7 +141,7 @@ static NSString * const UYQwenExpectedSHA256 = @"d2387ca2dbfee2ffabce7120d3770da
                 ? @"The Q4_K_M model is saved locally. Inference is not active yet: this tweak still needs the llama.cpp iOS/Metal library integrated and device-tested."
                 : @"The downloaded file did not match the published SHA-256 checksum and was deleted. Please retry.";
             self.downloadButton.enabled = !valid;
-            self.deleteButton.enabled = valid;
+            self.deleteButton.enabled = valid;\n            self.chatButton.enabled = valid;
         });
     });
 }
