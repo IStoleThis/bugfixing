@@ -1,43 +1,56 @@
 # AI Screenshot Studio
 
-This is the first native foundation for the planned local-AI research workspace in uYouEnhanced.
+The feature is being developed as an on-device visual research workspace for engine and component analysis.
 
-## Implemented in this branch
+## Implemented foundation
 
-- An **AI Screenshot Studio** entry in the uYouEnhanced settings section.
-- Project creation, listing, and deletion.
+- AI Screenshot Studio entry in the YouTube tweak settings.
+- Project creation, listing and deletion.
 - App-private project storage under `Documents/AIScreenshotStudio/`.
-- Screenshot capture of the active app window into the selected project.
-- Screenshot export through the iOS share sheet, allowing the user to choose a Files or other supported destination.
-- A Qwen model manager screen in each project workspace.
-- Download of the pinned `ggml-org/Qwen3-1.7B-GGUF` Q4_K_M model (about 1.28 GB) into app-private Application Support storage.
-- SHA-256 verification of the downloaded model before it is marked installed; failed downloads are not kept.
-- A project index stored as a property list. Each project has its own folder and PNG captures.
+- Screenshot capture of the active YouTube app window into a project.
+- Screenshot export through the iOS share sheet; no silent Photos writes.
+- Qwen3-VL model manager with sequential downloads of the language model and matching vision encoder.
+- SHA-256 verification for both downloaded GGUF files.
+- Qwen3-VL chat UI with an image attachment picker for PNG/JPEG screenshots.
+- Objective-C++ llama.cpp multimodal runtime integration using `libmtmd` image tokenization and evaluation.
 
-## Current limitations (not yet implemented)
+## Selected local model
 
-- A llama.cpp runtime bridge and local chat screen are now present in source. The chat screen attempts to load the downloaded GGUF and generate replies locally. It is not usable in a packaged build until the iOS/Metal llama framework has been built and linked using the steps below, and it still requires an actual Theos build and iPhone test.
-- No video search, transcript retrieval, timestamp extraction, or playback-seeking agent yet.
-- Capture uses UIKit view rendering. Protected/DRM video surfaces may be blank or unavailable; this must be tested on-device.
-- Screenshots are stored in the app container. Export is user initiated through the share sheet; the feature does not silently write to Photos.
-- No full-device control is provided or intended. Future agent actions must be restricted to explicit allowlisted controls inside YouTube.
+- Model: `Qwen/Qwen3-VL-2B-Instruct-GGUF`
+- Language model: `Qwen3VL-2B-Instruct-Q4_K_M.gguf` (about 1.11 GB)
+- Vision encoder: `mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf` (about 445 MB)
+- Both files are pinned to the same Hugging Face repository revision and SHA-256 checked after download.
+- Combined download: about 1.56 GB.
+- License: Apache 2.0.
 
-## Planned local model integration
+Both files are stored under the app's Application Support model directory. Network access is used only to download model files; prompts and screenshots are intended to remain on-device.
 
-The selected model is `ggml-org/Qwen3-1.7B-GGUF` in Q4_K_M quantization, pinned to repository revision `daeb8e2d528a760970442092f6bf1e55c3b659eb`. The downloader verifies SHA-256 `d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5` after download. The model is about 1.28 GB and is stored under `Application Support/AIScreenshotStudio/Models/`. Network access is used only to download the model; this feature does not upload prompts.
+## Multimodal iOS runtime
 
-The Objective-C++ bridge uses llama.cpp's C API, a 2,048-token context, greedy decoding, and a 384-token generation cap. The chat UI loads the local model on entry and exposes an unload action to free memory. Build the official llama.cpp iOS device XCFramework before building the tweak:
+The runtime requires the llama.cpp iOS device XCFramework with `libmtmd` enabled. The build helper clones the official llama.cpp source and adjusts the upstream XCFramework archive merge to include the Wuffs static archive required by `libmtmd`.
+
+On a macOS/Xcode runner:
 
 ```sh
-# On macOS with Xcode command-line tools and CMake installed
 make qwen-runtime
 make package
 ```
 
-`tools/build-qwen-runtime.sh` clones the official `ggml-org/llama.cpp` repository, resolves the selected ref (default `master`) to a concrete commit, records that commit in `vendor/llama.cpp/LLAMA_CPP_COMMIT`, and runs the upstream `build-xcframework.sh ios-device` Metal build. Set `LLAMA_CPP_REF` to a reviewed tag or commit to pin a known version. The upstream XCFramework script currently sets an iOS 16.4 deployment minimum, so the Qwen runtime requires iOS 16.4 or later. The generated framework is local build output and is not committed to this repository. The Makefile detects and embeds it alongside Alderis when present. The bridge compiles in a clear unavailable state when the framework headers are absent.
+The upstream framework build currently targets iOS 16.4 or later. The repository's normal IPA build also requires its existing decrypted YouTube IPA input. The Qwen framework workflow builds only the runtime framework; it does not produce the full YouTube IPA.
 
-The first inference implementation is intentionally single-turn: chat history is not yet retained between prompts, streaming tokens are not yet displayed, and memory/performance still require validation on the iPhone 13 Pro. Do not present the model as usable for chat until that runtime is linked and tested.
+## Measurement limitations and planned workflow
 
-## Build and device validation
+Qwen3-VL can interpret images and identify visible engine features, but it cannot derive reliable physical dimensions from an uncalibrated screenshot. Real-world measurement requires a known scale in the same image (ruler, calibrated target, or known reference spacing) and ideally a near-perpendicular view. Perspective correction and image-processing measurement tools will be added separately.
 
-This branch has not yet been built into an IPA or tested on an iPhone. Validate compilation with the repository's Theos build workflow, then test project persistence, screenshot capture, app relaunch, deletion, and export on-device. Check protected playback separately and do not promise capture where iOS/YouTube prevents it.
+The assistant must label measurements as:
+- **Measured**: derived from a calibrated image with stated scale and method.
+- **Estimated**: visual approximation, not suitable for machining.
+- **Unknown**: no valid scale or sufficient image evidence.
+
+For cylinder-head work, all critical machining dimensions must be confirmed with physical metrology, OEM drawings or validated CAD data. AI output is a research aid, not a machining specification.
+
+## Current validation status
+
+The model manager and runtime integration have been committed, but the updated multimodal framework build has not yet passed GitHub Actions and the app has not yet been built/tested on the iPhone 13 Pro. Do not treat the vision chat as working until the framework build, Theos build, model load and actual screenshot inference are all verified.
+
+Capture still uses UIKit view rendering. Protected/DRM video surfaces may be blank or unavailable. No full-device control is provided; future agent actions remain restricted to explicit allowlisted YouTube-app capabilities.
