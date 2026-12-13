@@ -35,7 +35,7 @@ addition = '"${base_dir}/${build_dir}/vendor/wuffs/${release_dir}/libvendor-wuff
 if addition not in t:
     if needle not in t:
         raise SystemExit("Could not find the vendor archive list in upstream build script")
-    t = t.replace(needle, addition + "\\n" + needle, 1)
+    t = t.replace(needle, addition + "\n" + needle, 1)
 p.write_text(t)
 PY
 ./build-xcframework.sh ios-device
