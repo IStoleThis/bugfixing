@@ -1,0 +1,78 @@
+name: Build Qwen iOS Metal Runtime
+
+on:
+  push:
+    branches:
+      - feature/ai-screenshot-studio
+    paths:
+      - "tools/build-qwen-runtime.sh"
+      - ".github/workflows/qwen-runtime.yml"
+  workflow_dispatch:
+    inputs:
+      llama_cpp_ref:
+        description: "llama.cpp branch, tag, or commit to build"
+        required: true
+        default: "master"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qwen-runtime-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-ios-metal:
+    name: Build llama.cpp for iPhone (arm64 + Metal)
+    runs-on: macos-15
+    timeout-minutes: 90
+    env:
+      LLAMA_CPP_REF: ${{ inputs.llama_cpp_ref || 'master' }}
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Select Xcode and install CMake
+        run: |
+          xcode-select -p
+          xcodebuild -version
+          brew install cmake
+
+      - name: Build llama.cpp iOS device framework
+        run: |
+          bash tools/build-qwen-runtime.sh
+          test -d vendor/llama.cpp/build-apple/llama.xcframework/ios-arm64/llama.framework
+          git -C vendor/llama.cpp rev-parse HEAD | tee vendor/llama.cpp/LLAMA_CPP_COMMIT
+          shasum -a 256 vendor/llama.cpp/LLAMA_CPP_COMMIT > vendor/llama.cpp/LLAMA_CPP_COMMIT.sha256
+          ditto -c -k --sequesterRsrc --keepParent vendor/llama.cpp/build-apple/llama.xcframework llama-ios-arm64-metal.zip
+          shasum -a 256 llama-ios-arm64-metal.zip | tee llama-ios-arm64-metal.zip.sha256
+
+      - name: Upload llama.cpp XCFramework
+        uses: actions/upload-artifact@v4
+        with:
+          name: llama-ios-arm64-metal
+          path: |
+            llama-ios-arm64-metal.zip
+            llama-ios-arm64-metal.zip.sha256
+            vendor/llama.cpp/LLAMA_CPP_COMMIT
+            vendor/llama.cpp/LLAMA_CPP_COMMIT.sha256
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Build summary
+        if: always()
+        run: |
+          {
+            echo "## Qwen runtime build"
+            echo "- Runner: macOS 15"
+            echo "- Requested llama.cpp ref: `$LLAMA_CPP_REF`"
+            if [ -f vendor/llama.cpp/LLAMA_CPP_COMMIT ]; then
+              echo "- Resolved commit: `$(cat vendor/llama.cpp/LLAMA_CPP_COMMIT)`"
+            fi
+            if [ -f llama-ios-arm64-metal.zip.sha256 ]; then
+              echo "- XCFramework SHA-256: `$(cut -d ' ' -f 1 llama-ios-arm64-metal.zip.sha256)`"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
