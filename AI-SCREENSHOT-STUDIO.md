@@ -24,7 +24,19 @@ This is the first native foundation for the planned local-AI research workspace 
 
 ## Planned local model integration
 
-The selected model is `ggml-org/Qwen3-1.7B-GGUF` in Q4_K_M quantization, pinned to repository revision `daeb8e2d528a760970442092f6bf1e55c3b659eb`. The downloader verifies SHA-256 `d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5` after download. The model is about 1.28 GB and is stored under `Application Support/AIScreenshotStudio/Models/`. Network access is used only to download the model; this feature does not upload prompts.\n\nThe Objective-C++ bridge uses llama.cpp's C API, a 2,048-token context, greedy decoding, and a 384-token generation cap. The chat UI loads the local model on entry and exposes an unload action to free memory. Build the official llama.cpp iOS device XCFramework before building the tweak:\n\n```sh\n# On macOS with Xcode command-line tools and CMake installed\nmake qwen-runtime\nmake package\n```\n\n`tools/build-qwen-runtime.sh` clones the official `ggml-org/llama.cpp` repository, resolves the selected ref (default `master`) to a concrete commit, records that commit in `vendor/llama.cpp/LLAMA_CPP_COMMIT`, and runs the upstream `build-xcframework.sh ios-device` Metal build. Set `LLAMA_CPP_REF` to a reviewed tag or commit to pin a known version. The generated framework is local build output and is not committed to this repository. The Makefile detects and embeds it when present. The bridge compiles in a clear unavailable state when the framework headers are absent.\n\nThe first inference implementation is intentionally single-turn: chat history is not yet retained between prompts, streaming tokens are not yet displayed, and memory/performance still require validation on the iPhone 13 Pro. Do not present the model as usable for chat until that runtime is linked and tested.
+The selected model is `ggml-org/Qwen3-1.7B-GGUF` in Q4_K_M quantization, pinned to repository revision `daeb8e2d528a760970442092f6bf1e55c3b659eb`. The downloader verifies SHA-256 `d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5` after download. The model is about 1.28 GB and is stored under `Application Support/AIScreenshotStudio/Models/`. Network access is used only to download the model; this feature does not upload prompts.
+
+The Objective-C++ bridge uses llama.cpp's C API, a 2,048-token context, greedy decoding, and a 384-token generation cap. The chat UI loads the local model on entry and exposes an unload action to free memory. Build the official llama.cpp iOS device XCFramework before building the tweak:
+
+```sh
+# On macOS with Xcode command-line tools and CMake installed
+make qwen-runtime
+make package
+```
+
+`tools/build-qwen-runtime.sh` clones the official `ggml-org/llama.cpp` repository, resolves the selected ref (default `master`) to a concrete commit, records that commit in `vendor/llama.cpp/LLAMA_CPP_COMMIT`, and runs the upstream `build-xcframework.sh ios-device` Metal build. Set `LLAMA_CPP_REF` to a reviewed tag or commit to pin a known version. The generated framework is local build output and is not committed to this repository. The Makefile detects and embeds it when present. The bridge compiles in a clear unavailable state when the framework headers are absent.
+
+The first inference implementation is intentionally single-turn: chat history is not yet retained between prompts, streaming tokens are not yet displayed, and memory/performance still require validation on the iPhone 13 Pro. Do not present the model as usable for chat until that runtime is linked and tested.
 
 ## Build and device validation
 
