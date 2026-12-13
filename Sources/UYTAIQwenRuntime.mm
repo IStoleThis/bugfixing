@@ -133,6 +133,7 @@ static NSString * const UYQwenRuntimeErrorDomain = @"com.uyou.ai.qwen-runtime";
         char piece[256];
         for (int i = 0; i < 384; ++i) {
             llama_token token = llama_sampler_sample(self->_sampler, self->_context, -1);
+            llama_sampler_accept(self->_sampler, token);
             if (llama_vocab_is_eog(vocab, token)) break;
             int pieceLength = llama_token_to_piece(vocab, token, piece, sizeof(piece), 0, true);
             if (pieceLength > 0) output.append(piece, (size_t)pieceLength);
