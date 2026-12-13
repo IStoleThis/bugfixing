@@ -79,7 +79,6 @@ $(TWEAK_NAME)_EMBED_FRAMEWORKS = $(_THEOS_LOCAL_DATA_DIR)/$(THEOS_OBJ_DIR_NAME)/
 ifneq ($(wildcard $(QWEN_FRAMEWORK)),)
 $(TWEAK_NAME)_EMBED_FRAMEWORKS += $(QWEN_FRAMEWORK)
 endif
-ifneq ($(wildcard $(QWEN_FRAMEWORK)),)
 $(TWEAK_NAME)_EMBED_BUNDLES = $(wildcard Bundles/*.bundle)
 $(TWEAK_NAME)_EMBED_EXTENSIONS = $(wildcard Extensions/*.appex)
 
