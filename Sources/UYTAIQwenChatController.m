@@ -34,7 +34,7 @@
     self.composerView.layer.borderWidth = 1;
     self.composerView.layer.borderColor = UIColor.separatorColor.CGColor;
     self.composerView.layer.cornerRadius = 9;
-    self.composerView.text = @"Ask Qwen about your research…";
+    self.composerView.text = @"Ask Qwen about your research…";\n    self.composerView.delegate = self;
     self.sendButton = [UIButton buttonWithType:UIButtonTypeSystem];
     [self.sendButton setTitle:@"Send" forState:UIControlStateNormal];
     [self.sendButton addTarget:self action:@selector(sendMessage) forControlEvents:UIControlEventTouchUpInside];
@@ -57,7 +57,7 @@
     if (![UYTAIQwenRuntime sharedRuntime].isLoaded) [self loadModel];
 }
 
-- (void)loadModel {
+- (void)textViewDidBeginEditing:(UITextView *)textView {\n    if (textView == self.composerView && [textView.text isEqualToString:@"Ask Qwen about your research…"]) textView.text = @"";\n}\n\n- (void)textViewDidEndEditing:(UITextView *)textView {\n    if (textView == self.composerView && textView.text.length == 0) textView.text = @"Ask Qwen about your research…";\n}\n\n- (void)loadModel {
     self.statusLabel.text = @"Loading local Qwen model…";
     self.sendButton.enabled = NO;
     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
