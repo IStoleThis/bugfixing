@@ -8,6 +8,7 @@
 #import <pthread.h>
 #import <fcntl.h>
 #import <errno.h>
+#import <objc/message.h>
 #import "UYTLog.h"
 
 typedef NS_ENUM(NSInteger, UYTKind) {
@@ -650,6 +651,14 @@ NSString *UYTDebugFullReport(void) {
             [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleIdentifier"] ?: @"?",
             [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleShortVersionString"] ?: @"?",
             buildNumber ? [NSString stringWithFormat:@" (bugfix build %@)", buildNumber] : @""];
+        // The version YouTube's servers are told: they choose layouts and switches by it, so a spoofed one can explain odd screens.
+        Class versionUtils = NSClassFromString(@"YTVersionUtils");
+        SEL appVersion = NSSelectorFromString(@"appVersion");
+        if ([versionUtils respondsToSelector:appVersion]) {
+            NSString *told = ((NSString *(*)(id, SEL))objc_msgSend)((id)versionUtils, appVersion);
+            [s appendFormat:@"  told YT  : v%@%@\n", told ?: @"?",
+                [[NSUserDefaults standardUserDefaults] boolForKey:@"enableVersionSpoofer_enabled"] ? @" (App Version Spoofer is ON)" : @""];
+        }
         NSDateFormatter *df = [NSDateFormatter new];
         df.dateFormat = @"yyyy-MM-dd HH:mm:ss";
         [s appendFormat:@"  exported : %@\n", [df stringFromDate:[NSDate date]]];
@@ -754,6 +763,13 @@ NSString *UYTDebugFullReport(void) {
             [s appendString:@"\n"];
             [s appendString:miniplayerSection];
             if (![miniplayerSection hasSuffix:@"\n"]) [s appendString:@"\n"];
+        }
+
+        NSString *commentsSection = UYTCommentsReportSection();
+        if (commentsSection.length) {
+            [s appendString:@"\n"];
+            [s appendString:commentsSection];
+            if (![commentsSection hasSuffix:@"\n"]) [s appendString:@"\n"];
         }
 
         NSString *selPath = [UYTDocDir() stringByAppendingPathComponent:@"uYouUnrecognizedSelector.log"];
