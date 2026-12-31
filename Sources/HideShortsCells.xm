@@ -2,8 +2,10 @@
 //
 // Why this exists: uYou's "Hide Shorts Cells" switch (key removeShortsCell) does not take Shorts out of the feed. uYou hooks
 // -[YTIElementRenderer elementData] and returns nothing for an element that looks like a Shorts cell. The cell is still in the list,
-// at its full size, with nothing in it. In the History row of the You tab, which mixes videos and Shorts, that shows as a wide
-// blank gap between the videos.
+// at its full size, with nothing in it. In a row that mixes videos and Shorts that leaves a blank gap between the videos.
+//
+// It was written for the blank gaps reported in the History row of the You tab. Those turned out to come from this fork's own
+// uYouPlusFitShelfCards.xm, which stretched every item of a sideways row (see there); this filter was not what fixed them.
 //
 // What this file does instead:
 //  1. Shorts items are taken out of the feed's data before anything is drawn, in the same places as the ad and "YouTube featured"
@@ -22,9 +24,8 @@
 // Whether a renderer is a Shorts item is decided by UYTFeedText.h (a search of the serialized renderer for "shorts_shelf" and
 // "shorts_video_cell", remembered per renderer), the same names the filter in uYouPlus.xm always used.
 //
-// Not confirmed on a device: that the gap in the History row comes from uYou's blanking (it fits the code and the screenshot), and
-// that Shorts items in the History row carry one of those names. The debug report has a "SHORTS FILTER" section that says which
-// switches are on, whether uYou's read was held off, and how many items this filter has removed.
+// Not confirmed on a device: that Shorts items in the History row carry one of those names. The debug report has a "SHORTS FILTER"
+// section that says which switches are on, whether uYou's read was held off, and how many items this filter has removed.
 #import "uYouPlus.h"
 #import "UYTLog.h"
 #import "UYTFeedText.h"

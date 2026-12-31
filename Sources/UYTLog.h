@@ -30,6 +30,9 @@ NSString *UYTShortsReportSection(void);
 // Defined in MiniplayerAssist.xm: what the miniplayer's expand chain did when it was tapped, for the report.
 NSString *UYTMiniplayerReportSection(void);
 
+// Defined in uYouPlusBlankComments.xm: what happened after taps in the comments, for the report.
+NSString *UYTCommentsReportSection(void);
+
 #ifdef __cplusplus
 }
 #endif
