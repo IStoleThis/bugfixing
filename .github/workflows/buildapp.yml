@@ -66,6 +66,14 @@ on:
         default: true
         required: false
         type: boolean
+      runner:
+        description: "Machine to build on. Pick macos-26-intel when no Apple silicon Mac is free (the job then waits 15 minutes and is cancelled before the first step)"
+        default: macos-latest
+        required: false
+        type: choice
+        options:
+          - macos-latest
+          - macos-26-intel
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -74,7 +82,7 @@ concurrency:
 jobs:
   build:
     name: Build uYouEnhanced
-    runs-on: macos-latest
+    runs-on: ${{ inputs.runner || 'macos-latest' }}
     permissions:
       contents: write
 
@@ -89,7 +97,17 @@ jobs:
 
       - name: Install Dependencies
         run: |
-          brew install ldid dpkg make wget unzip jq pipx meson ninja gnu-sed autoconf automake libtool pkgconf pngquant
+          if [ "$(uname -m)" = arm64 ]; then
+            brew install ldid dpkg make wget unzip jq pipx meson ninja gnu-sed autoconf automake libtool pkgconf pngquant
+          else
+            # Homebrew makes no new prebuilt packages for Intel, so installing the list above compiles OpenSSL, Python and Rust for
+            # hours. These three still have a package. wget, unzip, jq, pipx, ninja, pkgconf, autoconf and libtool come with the machine,
+            # dpkg and meson are not used by this build, ldid is taken from cyan below, and without pngquant the app icons are
+            # simply not made smaller.
+            export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_UPGRADE=1 HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1
+            brew install --force-bottle make gnu-sed automake
+            for tool in wget unzip jq pipx ninja pkg-config autoconf glibtool; do command -v "$tool" || { echo "::error::$tool is missing on this machine"; exit 1; }; done
+          fi
 
       - name: Set PATH
         run: echo "$(brew --prefix make)/libexec/gnubin" >> $GITHUB_PATH
@@ -151,6 +169,12 @@ jobs:
       - name: Install cyan and tbd
         run: |
           pipx install https://github.com/asdfzxcvbn/pyzule-rw/archive/main.zip
+          if ! command -v ldid; then
+            # The Intel machine has none (see Install Dependencies). cyan brings the one it signs with.
+            LDID="$(find "$(pipx environment --value PIPX_LOCAL_VENVS)" -path "*/cyan/tools/Darwin/$(uname -m)/ldid" | head -n 1)"
+            install -m 755 "$LDID" /usr/local/bin/ldid
+            command -v ldid
+          fi
           wget --quiet "https://github.com/inoahdev/tbd/releases/download/2.2/tbd-mac" -O /usr/local/bin/tbd
           chmod +x /usr/local/bin/tbd
 
